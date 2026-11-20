@@ -1,4 +1,5 @@
 import connectToDatabase from '@/lib/mongodb';
+import { resolveImageUrl } from '@/lib/r2';
 import { Category } from '@/models/Category';
 import { Product } from '@/models/Product';
 import type { Types } from 'mongoose';
@@ -68,7 +69,7 @@ export async function getMenuTree({ includeHidden = false } = {}): Promise<MenuN
       title: p.title,
       price: p.price,
       description: p.description || '',
-      image: p.image || '',
+      image: resolveImageUrl(p.image),
       order: p.order || 0,
       isActive: p.isActive !== false,
     });
@@ -81,7 +82,7 @@ export async function getMenuTree({ includeHidden = false } = {}): Promise<MenuN
     nodes.set(String(c._id), {
       id: String(c._id),
       category: c.name,
-      image: c.image || '',
+      image: resolveImageUrl(c.image),
       order: c.order || 0,
       isActive: c.isActive !== false,
       parent: c.parent ? String(c.parent) : null,

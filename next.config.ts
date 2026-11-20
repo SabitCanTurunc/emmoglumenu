@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Görselleri Vercel'in /_next/image optimizer'ından geçirmeden
+    // doğrudan Cloudflare R2 public URL'sinden servis et.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',

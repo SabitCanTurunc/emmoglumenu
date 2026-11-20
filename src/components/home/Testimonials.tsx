@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Quote } from 'lucide-react';
+import { r2Asset } from '@/lib/assets';
 
 export default function Testimonials() {
   const testimonials = [
@@ -23,7 +24,7 @@ export default function Testimonials() {
         {/* Left Image Side */}
         <div className="lg:w-1/2 relative min-h-[400px] lg:min-h-full">
           <Image
-            src="/images/4-0902-1024x1024.jpg"
+            src={r2Asset('/images/4-0902-1024x1024.jpg')}
             alt="Emmoğlu Lezzetleri"
             fill
             style={{ objectFit: 'cover' }}

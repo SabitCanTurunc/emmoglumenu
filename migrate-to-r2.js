@@ -61,6 +61,7 @@ async function uploadToR2(filePath, key) {
       Key: key,
       Body: fileContent,
       ContentType: contentType,
+      CacheControl: 'public, max-age=31536000, immutable',
     })
   );
 

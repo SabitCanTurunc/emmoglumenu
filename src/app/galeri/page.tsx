@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import galleryData from '@/data/gallery.json';
+import { r2Asset } from '@/lib/assets';
 
 export const metadata = {
   title: 'Galeri - Emmoğlu Menu',
@@ -14,7 +15,7 @@ export default function GaleriPage() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
           style={{
-            backgroundImage: "url('/images/gece-mekan.png')",
+            backgroundImage: `url('${r2Asset('/images/gece-mekan.png')}')`,
           }}
         />
         <div className="container mx-auto px-4 relative z-10 text-center">
@@ -32,7 +33,7 @@ export default function GaleriPage() {
               className="relative h-64 md:h-80 w-full overflow-hidden rounded-xl shadow-md group cursor-pointer"
             >
               <Image
-                src={src}
+                src={r2Asset(src)}
                 alt={`Galeri Görseli ${index + 1}`}
                 fill
                 style={{ objectFit: 'cover' }}

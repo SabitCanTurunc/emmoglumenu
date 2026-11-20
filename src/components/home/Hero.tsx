@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { r2Asset } from '@/lib/assets';
 
 export default function Hero() {
   return (
@@ -7,7 +8,7 @@ export default function Hero() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-90 transition-transform duration-1000 scale-105"
         style={{
-          backgroundImage: "url('/images/gece-mekan.png')",
+          backgroundImage: `url('${r2Asset('/images/gece-mekan.png')}')`,
         }}
       />
       

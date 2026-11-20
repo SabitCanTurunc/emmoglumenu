@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, Phone } from 'lucide-react';
+import { r2Asset } from '@/lib/assets';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,7 +42,7 @@ export default function Header() {
           <Link href="/" className="flex items-center">
             <div className={`relative transition-all duration-500 ${isScrolled ? 'h-12 w-36' : 'h-20 w-52'}`}>
               <Image
-                src="/images/cropped-emmoglu-1.png"
+                src={r2Asset('/images/cropped-emmoglu-1.png')}
                 alt="Emmoğlu"
                 fill
                 style={{ objectFit: 'contain', objectPosition: 'left' }}

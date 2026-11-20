@@ -1,5 +1,6 @@
 import MenuAccordion from '@/components/menu/MenuAccordion';
 import { getMenuTree } from '@/lib/menu';
+import { r2Asset } from '@/lib/assets';
 
 // Statik önbellek (cache) aktif. Yönetim paneli güncellediğinde API üzerinden cache temizlenecek.
 
@@ -23,7 +24,7 @@ export default async function MenuPage() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
           style={{
-            backgroundImage: "url('/images/gece-mekan.png')",
+            backgroundImage: `url('${r2Asset('/images/gece-mekan.png')}')`,
           }}
         />
         <div className="container mx-auto px-4 relative z-10 text-center">

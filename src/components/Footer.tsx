@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { r2Asset } from '@/lib/assets';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -14,7 +15,7 @@ export default function Footer() {
           <div className="flex flex-col justify-center items-center md:items-start h-full">
             <Link href="/" className="relative h-36 w-full max-w-[22rem] md:w-[21rem] md:h-28 block">
               <Image
-                src="/images/emmoglu.png"
+                src={r2Asset('/images/emmoglu.png')}
                 alt="Emmoğlu"
                 fill
                 className="object-contain object-center md:object-left"
@@ -69,7 +70,7 @@ export default function Footer() {
             >
               <div className="relative w-14 h-14">
                 <Image 
-                  src="/images/ajans-logo.png"
+                  src={r2Asset('/images/ajans-logo.png')}
                   alt="Ajans"
                   fill
                   style={{ objectFit: 'contain' }}

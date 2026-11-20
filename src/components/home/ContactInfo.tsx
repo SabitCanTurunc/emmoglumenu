@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, MapPin, Clock } from 'lucide-react';
+import { r2Asset } from '@/lib/assets';
 
 export default function ContactInfo() {
   return (
@@ -26,7 +27,7 @@ export default function ContactInfo() {
           <div className="flex flex-col items-center">
             <div className="mb-6 relative w-20 h-20">
               <Image 
-                src="/images/icon.png"
+                src={r2Asset('/images/icon.png')}
                 alt="Adres İkonu"
                 fill
                 style={{ objectFit: 'contain' }}

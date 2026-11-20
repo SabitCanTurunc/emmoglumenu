@@ -1,40 +1,32 @@
 import { NextResponse } from 'next/server';
-import { GetObjectCommand } from '@aws-sdk/client-s3';
-import { getR2Client, getR2Bucket } from '@/lib/r2';
+import { buildR2PublicUrl } from '@/lib/r2';
 
+/**
+ * Eski kayıtlarda kalan /api/images/<key> adresleri için geriye dönük uyumluluk.
+ *
+ * Görsel bytes'ı Vercel üzerinden stream ETMEK yerine 308 ile doğrudan
+ * Cloudflare R2 public adresine yönlendiriyoruz. Böylece Fast Data Transfer
+ * kotası harcanmaz; tarayıcı görseli R2'den indirir.
+ */
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
     const { path: pathSegments } = await params;
-    const key = pathSegments.join('/');
-
-    const data = await getR2Client().send(
-      new GetObjectCommand({
-        Bucket: getR2Bucket(),
-        Key: key,
-      })
-    );
-
-    if (!data.Body) {
+    if (!pathSegments?.length) {
       return new NextResponse('Not found', { status: 404 });
     }
 
-    const byteArray = await data.Body.transformToByteArray();
-
-    return new NextResponse(Buffer.from(byteArray), {
-      status: 200,
+    const key = pathSegments.join('/');
+    return NextResponse.redirect(buildR2PublicUrl(key), {
+      status: 308,
       headers: {
-        'Content-Type': data.ContentType || 'image/jpeg',
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });
   } catch (error: any) {
-    if (error?.name === 'NoSuchKey') {
-      return new NextResponse('Not found', { status: 404 });
-    }
-    console.error('[/api/images] R2 fetch failed:', error?.message);
+    console.error('[/api/images] R2 redirect failed:', error?.message);
     return new NextResponse('Internal error', { status: 500 });
   }
 }

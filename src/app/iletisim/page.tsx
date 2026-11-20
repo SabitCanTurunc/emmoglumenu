@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, MapPin, Clock } from 'lucide-react';
+import { r2Asset } from '@/lib/assets';
 
 export const metadata = {
   title: 'İletişim - Emmoğlu Menu',
@@ -15,7 +16,7 @@ export default function IletisimPage() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
           style={{
-            backgroundImage: "url('/images/gece-mekan.png')",
+            backgroundImage: `url('${r2Asset('/images/gece-mekan.png')}')`,
           }}
         />
         <div className="container mx-auto px-4 relative z-10 text-center">
@@ -46,7 +47,7 @@ export default function IletisimPage() {
           <div className="flex flex-col items-center">
             <div className="mb-6 relative w-20 h-20">
               <Image 
-                src="/images/icon.png"
+                src={r2Asset('/images/icon.png')}
                 alt="Adres İkonu"
                 fill
                 style={{ objectFit: 'contain' }}

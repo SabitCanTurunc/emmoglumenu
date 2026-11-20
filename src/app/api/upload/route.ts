@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
-import { getR2Client, getR2Bucket } from '@/lib/r2';
+import { getR2Client, getR2Bucket, buildR2PublicUrl } from '@/lib/r2';
 import path from 'path';
 import crypto from 'crypto';
 
@@ -41,10 +41,14 @@ export async function POST(request: Request) {
         Key: key,
         Body: buffer,
         ContentType: file.type || 'image/jpeg',
+        // Dosya adı her yüklemede unique olduğu için içerik değişmez;
+        // tarayıcı ve CDN bir yıl boyunca önbelleğe alabilir.
+        CacheControl: 'public, max-age=31536000, immutable',
       })
     );
 
-    const publicUrl = `/api/images/${key}`;
+    // Proxy (/api/images/...) yerine doğrudan R2 public adresi döndürülür.
+    const publicUrl = buildR2PublicUrl(key);
 
     return NextResponse.json({ url: publicUrl });
   } catch (error: any) {
