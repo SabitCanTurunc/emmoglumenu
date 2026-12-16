@@ -51,8 +51,12 @@ export async function POST(request: Request) {
     const publicUrl = buildR2PublicUrl(key);
 
     return NextResponse.json({ url: publicUrl });
-  } catch (error: any) {
-    console.error('[/api/upload] R2 upload error:', error?.message);
-    return NextResponse.json({ error: 'Upload failed' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Upload failed';
+    console.error('[/api/upload] R2 upload error:', message);
+    return NextResponse.json(
+      { error: message },
+      { status: 500 }
+    );
   }
 }

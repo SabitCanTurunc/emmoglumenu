@@ -9,6 +9,7 @@ export const fail = (error: string, status = 400) => NextResponse.json({ error }
 
 export function revalidateMenu() {
   revalidatePath('/menu');
+  revalidatePath('/api/menu');
 }
 
 export function handleError(error: unknown) {

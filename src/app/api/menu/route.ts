@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import { getMenuTree } from '@/lib/menu';
 
-export const dynamic = 'force-dynamic';
+// Statik/ISR önbellekleme: admin panelinden güncelleme yapıldığında revalidateMenu() ile temizlenir.
+export const revalidate = 3600;
 
 // Herkese açık menü: ana kategoriler -> alt kategoriler -> ürünler (gizli olanlar hariç)
 export async function GET() {
   try {
-    return NextResponse.json(await getMenuTree());
+    const data = await getMenuTree();
+    return NextResponse.json(data, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      },
+    });
   } catch (error) {
     console.error('Error fetching menu from DB:', error);
     return NextResponse.json({ error: 'Failed to fetch menu data' }, { status: 500 });

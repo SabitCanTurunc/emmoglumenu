@@ -9,9 +9,11 @@
  * kullanılan public R2 domain'i fallback olarak kullanılır.
  */
 
-const R2_PUBLIC_BASE = (
+export const DEFAULT_R2_PUBLIC_URL = 'https://pub-298ffe16269143d287a49f839a95013a.r2.dev';
+
+export const R2_PUBLIC_BASE = (
   process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
-  'https://pub-298ffe16269143d287a49f839a95013a.r2.dev'
+  DEFAULT_R2_PUBLIC_URL
 ).replace(/\/+$/, '');
 
 export function r2Asset(path: string): string {

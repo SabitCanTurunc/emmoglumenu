@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Image from 'next/image';
 import { ChevronDown, Search, X } from 'lucide-react';
 import type { MenuItem, MenuNode } from '@/lib/menu';
 
@@ -54,12 +53,13 @@ export default function MenuAccordion({ menuData }: { menuData: MenuNode[] }) {
             {/* Product Image */}
             {item.image && (
               <div className="flex-shrink-0 relative w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden bg-gray-100">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={item.image}
                   alt={item.title}
-                  fill
-                  style={{ objectFit: 'contain' }}
-                  unoptimized
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
                 />
               </div>
             )}
@@ -141,40 +141,38 @@ export default function MenuAccordion({ menuData }: { menuData: MenuNode[] }) {
                 </div>
               </button>
 
-              {/* Content (Collapsible) */}
-              <div
-                className={`transition-all duration-500 ease-in-out overflow-hidden ${
-                  isOpen ? 'mt-6 opacity-100 max-h-[100000px]' : 'mt-0 opacity-0 max-h-0'
-                }`}
-              >
-                {category.items.length > 0 && renderProducts(category.items)}
+              {/* Content (Collapsible - sadece açıkken render edilir; kapalı kategorilerdeki yüzlerce görsel peşin indirilmez) */}
+              {isOpen && (
+                <div className="mt-6">
+                  {category.items.length > 0 && renderProducts(category.items)}
 
-                {category.children.map((sub) => {
-                  const subOpen = isSearching || !closedSubIds.includes(sub.id);
-                  return (
-                    <div key={sub.id} className={category.items.length > 0 ? 'mt-8' : 'mb-8 last:mb-0'}>
-                      <button
-                        onClick={() => setClosedSubIds((prev) => toggle(prev, sub.id))}
-                        aria-expanded={subOpen}
-                        className="w-full flex items-center justify-between gap-4 pb-3 mb-5 border-b-2 border-[#bc906b]/40 text-left cursor-pointer"
-                      >
-                        <h3 className="text-2xl md:text-3xl font-zcool text-white md:text-gray-900 uppercase tracking-wide">
-                          {sub.category}
-                          <span className="ml-3 text-sm font-sans normal-case tracking-normal text-gray-400">
-                            {sub.items.length} ürün
-                          </span>
-                        </h3>
-                        <ChevronDown
-                          className={`w-6 h-6 shrink-0 text-[#bc906b] transition-transform duration-300 ${
-                            subOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
-                      {subOpen && renderProducts(sub.items)}
-                    </div>
-                  );
-                })}
-              </div>
+                  {category.children.map((sub) => {
+                    const subOpen = isSearching || !closedSubIds.includes(sub.id);
+                    return (
+                      <div key={sub.id} className={category.items.length > 0 ? 'mt-8' : 'mb-8 last:mb-0'}>
+                        <button
+                          onClick={() => setClosedSubIds((prev) => toggle(prev, sub.id))}
+                          aria-expanded={subOpen}
+                          className="w-full flex items-center justify-between gap-4 pb-3 mb-5 border-b-2 border-[#bc906b]/40 text-left cursor-pointer"
+                        >
+                          <h3 className="text-2xl md:text-3xl font-zcool text-white md:text-gray-900 uppercase tracking-wide">
+                            {sub.category}
+                            <span className="ml-3 text-sm font-sans normal-case tracking-normal text-gray-400">
+                              {sub.items.length} ürün
+                            </span>
+                          </h3>
+                          <ChevronDown
+                            className={`w-6 h-6 shrink-0 text-[#bc906b] transition-transform duration-300 ${
+                              subOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                        {subOpen && renderProducts(sub.items)}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           );
         })}
@@ -207,12 +205,12 @@ export default function MenuAccordion({ menuData }: { menuData: MenuNode[] }) {
             <div className="overflow-y-auto flex-grow custom-scrollbar">
               {selectedProduct.image && (
                 <div className="relative w-full aspect-square max-h-80 bg-gray-100 flex-shrink-0 mx-auto">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={selectedProduct.image}
                     alt={selectedProduct.title}
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    unoptimized
+                    decoding="async"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               )}

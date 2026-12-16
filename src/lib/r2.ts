@@ -12,6 +12,7 @@
  */
 
 import { S3Client } from '@aws-sdk/client-s3';
+import { DEFAULT_R2_PUBLIC_URL } from '@/lib/assets';
 
 function getRequiredEnv(name: string): string {
   const value = process.env[name];
@@ -43,34 +44,41 @@ export function getR2Bucket(): string {
 
 /**
  * R2 public domain'i (örn. https://pub-xxxx.r2.dev). Sondaki / temizlenir.
- * Env yoksa null döner; böylece env eksikken menü verisi bozulmaz.
+ * Vercel'de R2_PUBLIC_URL eksik olsa bile varsayılan public R2 domain'ine düşer;
+ * böylece yükleme (/api/upload) ve görsel çözümleme asla 500 hatası vermez.
  */
-export function getR2PublicUrl(): string | null {
-  const value = process.env.R2_PUBLIC_URL;
-  return value ? value.replace(/\/+$/, '') : null;
+export function getR2PublicUrl(): string {
+  const value =
+    process.env.R2_PUBLIC_URL ||
+    process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+    DEFAULT_R2_PUBLIC_URL;
+  return value.replace(/\/+$/, '');
 }
 
 export function buildR2PublicUrl(key: string): string {
-  const base = getR2PublicUrl();
-  if (!base) {
-    throw new Error('Missing required environment variable: R2_PUBLIC_URL');
-  }
-  return `${base}/${key.replace(/^\/+/, '')}`;
+  return `${getR2PublicUrl()}/${key.replace(/^\/+/, '')}`;
 }
 
 /**
- * DB'de eski kayıtlardan kalan /api/images/<key> (veya tam domainli)
+ * DB'de eski kayıtlardan kalan /api/images/<key> veya /images/<path>
  * adreslerini doğrudan R2 public adresine çevirir. Diğer adresler korunur.
- * Bu sayede görseller Vercel proxy'sinden geçmeden R2'den yüklenir.
+ * Bu sayede hiçbir görsel Vercel Compute veya Vercel Static üzerinden geçmez.
  */
 export function resolveImageUrl(image?: string | null): string {
   if (!image) return '';
 
   const value = image.trim();
-  const match = value.match(/^(?:https?:\/\/[^/]+)?\/api\/images\/(.+)$/);
-  if (!match) return value;
-
   const base = getR2PublicUrl();
-  return base ? `${base}/${match[1]}` : value;
+
+  const proxyMatch = value.match(/^(?:https?:\/\/[^/]+)?\/api\/images\/(.+)$/);
+  if (proxyMatch) {
+    return `${base}/${proxyMatch[1]}`;
+  }
+
+  if (value.startsWith('/images/')) {
+    return `${base}${value}`;
+  }
+
+  return value;
 }
 

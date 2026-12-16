@@ -57,8 +57,8 @@ export default function ImageUploadField({
 
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
-      if (data.url) onChange(data.url);
-      else alert('Resim yüklenemedi.');
+      if (res.ok && data.url) onChange(data.url);
+      else alert(`Resim yüklenemedi: ${data?.error || res.statusText}`);
     } catch (err) {
       console.error(err);
       alert('Resim yüklenirken hata oluştu.');

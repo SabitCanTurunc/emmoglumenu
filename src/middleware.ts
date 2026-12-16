@@ -9,7 +9,6 @@ export async function middleware(request: NextRequest) {
   // We let /admin routes pass through to be handled by the AdminLayout
   // Protect mutating API routes
   if (
-    (pathname.startsWith('/api/menu') && request.method !== 'GET') ||
     pathname.startsWith('/api/upload') ||
     pathname.startsWith('/api/admin')
   ) {
@@ -22,5 +21,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/menu', '/api/upload', '/api/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/upload', '/api/admin/:path*'],
 };
